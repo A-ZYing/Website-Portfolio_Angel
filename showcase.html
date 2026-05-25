@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>A · art & library</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* ----- DARK THEME — midnight ink + artistic glow ----- */
+        :root {
+            --bg-deep: #0c0c12;
+            --bg-surface: #13131c;
+            --bg-card: #191a26;
+            --border-subtle: #282b3a;
+            --primary: #b77eff;        /* ethereal purple accent */
+            --primary-glow: #9b5de5;
+            --accent-art: #ff8c6b;      /* warm coral for art */
+            --accent-book: #6bc2b0;     /* teal for reading */
+            --text-light: #f0edff;
+            --text-muted: #b9b9d6;
+            --shadow-card: 0 20px 35px -12px rgba(0,0,0,0.6), 0 0 0 1px rgba(183,126,255,0.15);
+            --radius-card: 28px;
+            --radius-element: 60px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-deep);
+            color: var(--text-light);
+            line-height: 1.45;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, .logo {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.8rem;
+        }
+
+        /* navigation */
+        .navbar {
+            padding: 1.3rem 0;
+            border-bottom: 1px solid var(--border-subtle);
+            backdrop-filter: blur(12px);
+            background: rgba(12, 12, 18, 0.8);
+            position: sticky;
+            top: 0;
+            z-index: 99;
+        }
+        .nav-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.9rem;
+            font-weight: 500;
+            background: linear-gradient(135deg, var(--primary), var(--accent-art));
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2.2rem;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: var(--text-muted);
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+        .nav-links a:hover {
+            color: var(--primary);
+            text-shadow: 0 0 6px rgba(183,126,255,0.4);
+        }
+
+        /* buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--primary);
+            color: #0c0c12;
+            font-weight: 700;
+            padding: 0.7rem 1.8rem;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: 0.25s;
+            border: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid var(--primary);
+            color: var(--primary);
+            background-color: rgba(183,126,255,0.05);
+        }
+        .btn-outline:hover {
+            background: var(--primary);
+            color: #0c0c12;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(183,126,255,0.3);
+        }
+        .btn:hover {
+            background: var(--primary-glow);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px -5px rgba(155,93,229,0.5);
+        }
+
+        /* HERO section — profile picture ABOVE name (vertical layout) */
+        .hero {
+            padding: 3rem 0 2rem 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 1.5rem;
+        }
+        .hero-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .hero-badge {
+            display: inline-block;
+            background: rgba(183,126,255,0.15);
+            backdrop-filter: blur(4px);
+            padding: 0.3rem 1rem;
+            border-radius: 60px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            border: 0.5px solid rgba(183,126,255,0.3);
+        }
+        .hero-content h1 {
+            font-size: 3.8rem;
+            font-weight: 600;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.8rem;
+        }
+        .name-highlight {
+            color: var(--primary);
+            border-bottom: 3px solid var(--accent-art);
+            display: inline-block;
+        }
+        .hero-tagline {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            font-weight: 400;
+        }
+        .hero-desc {
+            color: var(--text-muted);
+            max-width: 550px;
+            margin: 0 auto 1.8rem auto;
+        }
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1.2rem;
+        }
+        .stat-item p:first-child {
+            font-weight: 800;
+            font-size: 1.6rem;
+            color: var(--primary);
+        }
+        .stat-item p:last-child {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* PROFILE PICTURE (above name) — larger, artistic frame */
+        .profile-wrapper {
+            margin-bottom: 0.5rem;
+        }
+        .face-frame {
+            width: 210px;
+            height: 210px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, var(--primary-glow), var(--accent-art));
+            padding: 4px;
+            margin: 0 auto;
+            box-shadow: 0 25px 35px -12px rgba(0,0,0,0.5), 0 0 0 1px rgba(183,126,255,0.3);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+        .face-frame:hover {
+            transform: scale(1.02);
+        }
+        .face-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            background: var(--bg-deep);
+            display: block;
+        }
+        /* hint text */
+        .photo-hint {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            margin-top: 0.6rem;
+            opacity: 0.7;
+        }
+
+        /* section headings */
+        .section-head {
+            font-size: 2.2rem;
+            font-weight: 600;
+            margin: 2.5rem 0 1rem 0;
+            position: relative;
+            display: inline-block;
+        }
+        .section-head:after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 55%;
+            height: 3px;
+            background: var(--accent-art);
+            border-radius: 3px;
+        }
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0 2rem;
+        }
+        .interest-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-card);
+            padding: 1.8rem;
+            box-shadow: var(--shadow-card);
+            transition: 0.25s;
+            border: 1px solid var(--border-subtle);
+            text-align: left;
+        }
+        .interest-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--primary);
+        }
+        .card-icon {
+            font-size: 2.6rem;
+            margin-bottom: 1rem;
+        }
+        .interest-card h3 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+        .interest-card p {
+            color: var(--text-muted);
+            line-height: 1.5;
+            margin-bottom: 1rem;
+        }
+        .tag-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.8rem;
+        }
+        .mini-tag {
+            background: rgba(183,126,255,0.12);
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: #cfb3ff;
+            border: 0.5px solid rgba(183,126,255,0.3);
+        }
+
+        /* unknown placeholders */
+        .unknown-wrapper {
+            background: rgba(25, 25, 38, 0.7);
+            border-radius: 32px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            border: 1.5px dashed var(--border-subtle);
+            margin: 1.5rem 0 2rem;
+            backdrop-filter: blur(4px);
+        }
+        .unknown-badge {
+            font-size: 2rem;
+            opacity: 0.8;
+            margin-bottom: 0.5rem;
+        }
+        .unknown-wrapper p {
+            font-family: monospace;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+        }
+
+        /* project placeholder */
+        .project-placeholder {
+            background: var(--bg-card);
+            border-radius: 24px;
+            padding: 1.8rem;
+            border: 1px solid var(--border-subtle);
+            transition: 0.2s;
+            text-align: left;
+        }
+        .project-placeholder .title {
+            font-weight: 700;
+            font-size: 1.25rem;
+            margin-bottom: 0.4rem;
+        }
+
+        /* contact */
+        .contact-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            margin: 1rem 0 2rem;
+            justify-content: center;
+        }
+        .contact-chip {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            padding: 0.7rem 1.8rem;
+            border-radius: 50px;
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: 500;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .contact-chip:hover {
+            border-color: var(--primary);
+            background: rgba(183,126,255,0.1);
+            transform: translateY(-2px);
+        }
+        footer {
+            text-align: center;
+            padding: 2.5rem 1rem;
+            border-top: 1px solid var(--border-subtle);
+            margin-top: 3rem;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 780px) {
+            .hero-content h1 {
+                font-size: 2.7rem;
+            }
+            .nav-links {
+                gap: 1rem;
+            }
+            .face-frame {
+                width: 160px;
+                height: 160px;
+            }
+            .hero-stats {
+                gap: 1.2rem;
+            }
+            .section-head {
+                font-size: 1.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="container nav-flex">
+        <div class="logo">✦ Portfolio</div>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#passions">Passions</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+<main class="container">
+    <!-- HERO: profile picture ABOVE name (vertical stack) -->
+    <div class="hero">
+        <!-- Profile picture at the top, centered -->
+        <div class="profile-wrapper">
+            <div class="face-frame" id="faceContainer">
+                <img id="userPhoto" class="face-img" src="https://placehold.co/600x600/2a2345/b77eff?text=YOUR+FACE+HERE" alt="your portrait">
+            </div>
+        </div>
+
+        <div class="hero-content">
+            <div class="hero-badge">✦ high school student ✦</div>
+            <h1>Hello, I'm <span class="name-highlight" id="studentName"> Angel Junary </span></h1>
+            <div class="hero-tagline">student · artist</div>
+            <div>
+                <a href="#passions" class="btn">✨ Explore my world</a>
+                <a href="#contact" class="btn btn-outline" style="margin-left: 0.8rem;">📬 Get in touch</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item"><p>📚 40+</p><p>books/year</p></div>
+                <div class="stat-item"><p>🎨 ∞</p><p>sketches</p></div>
+                <div class="stat-item"><p>✍️ 1</p><p>WIP novels</p></div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- PASSIONS: art & reading -->
+    <section id="passions">
+        <h2 class="section-head">MY PASSIONS</h2>
+        <div class="card-grid">
+            <div class="interest-card">
+                <div class="card-icon">🎨✨</div>
+                <h3>Visual art</h3>
+                <p>From charcoal sketches to digital illustrations, I love to draw whatever catches my interest. Currently practicing better rendering + time management.</p>
+                <div class="tag-group">
+                    <span class="mini-tag">ink drawing</span>
+                    <span class="mini-tag">digital art</span>
+                    <span class="mini-tag">character design</span>
+                </div>
+            </div>
+            <div class="interest-card">
+                <div class="card-icon">📖☕</div>
+                <h3>Reading</h3>
+                <p>I'm quite picky on what I read. Rarely do I find a book with good writing. Besides that, reading is just an activity I picked up to escape the real world.</p>
+                <div class="tag-group">
+                    <span class="mini-tag">Fantasy</span>
+                    <span class="mini-tag">Classic lit</span>
+                    <span class="mini-tag">Psycholocigal</span>
+                </div>
+            </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS: NOT KNOWN + placeholder -->
+    <section id="projects">
+        <h2 class="section-head">featured projects</h2>
+        <div class="unknown-wrapper" style="background: rgba(25,25,38,0.5); border: 1px dashed #35364a;">
+            <div class="unknown-badge">🧩 PROJECT SHOWCASE </div>
+        </div>
+        <div class="card-grid" style="margin-top: 1rem;">
+            <div class="project-placeholder">
+                <div class="title">📓 Sketchbook series</div>
+                <p style="color: var(--text-muted); font-size: 0.85rem;"> A series of random ideas or doodles · upcoming gallery</p>
+                <div class="tag-group"><span class="mini-tag">art</span><span class="mini-tag">concept</span></div>
+            </div>
+            <div class="project-placeholder">
+                <div class="title">📚 Reading journal</div>
+                <p style="color: var(--text-muted); font-size: 0.85rem;">NOT KNOWN · reviews & thoughts</p>
+                <div class="tag-group"><span class="mini-tag">writing</span><span class="mini-tag">books</span></div>
+            </div>
+            <div class="project-placeholder">
+                <div class="title">🎨 Illustrations</div>
+                <p style="color: var(--text-muted); font-size: 0.85rem;"> A series of finished illustrations · coming 2026</p>
+                <div class="tag-group"><span class="mini-tag">illustration</span><span class="mini-tag">layout</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- skills & tools (NOT KNOWN ready) -->
+    <section id="skills">
+        <h2 class="section-head">Creative Toolkit</h2>
+        <div class="unknown-wrapper" style="text-align: left; padding: 1.8rem;">
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content: space-between; align-items: center;">
+                <div><span class="mini-tag">🎨 Krita + HiPaint</span> <span class="mini-tag">📖 Chrome</span> <span class="mini-tag">🖌 Guache</span></div>
+                <div style="font-family: monospace;"></div>
+            </div>
+            <p style="margin-top: 1rem; font-size:0.85rem;">I’m currently learning <strong>digital storytelling + mixed media</strong>. I'm learning with whatever free software I can find on the internet.</p>
+        </div>
+    </section>
+
+    <!-- CONTACT NOT KNOWN -->
+    <section id="contact">
+        <h2 class="section-head">Connect with me</h2>
+        <div class="contact-flex">
+            <a href="#" class="contact-chip" id="emailPlaceholder">📧 angeljunary20@gmail.com (email)</a>
+            <a href="#" class="contact-chip" id="igPlaceholder">📸 - (instagram)</a>
+            <a href="#" class="contact-chip" id="bookPlaceholder">📖 - (discord)</a>
+        </div>
+ 
+    </section>
+
+    <footer>
+        <p>© <span id="year">2026</span> · 郑莹莹 · high school student | art & literature portfolio</p>
+        <p style="margin-top: 0.4rem; font-size:0.7rem;">built with ☕ and sketchbook vibes — ready for your personal touch</p>
+    </footer>
+</main>
+
+<script>
+    // dynamic year
+    document.getElementById('year').innerText = new Date().getFullYear();
+    
+    // student name placeholder
+    const nameSpan = document.getElementById('studentName');
+    if(nameSpan) nameSpan.innerText = 'Angel Junary [郑莹莹]';
+    
+    // --- PROFILE PICTURE UPLOAD (click on image) ---
+    const photoElement = document.getElementById('userPhoto');
+    if(photoElement) {
+        photoElement.style.cursor = 'pointer';
+        photoElement.addEventListener('click', () => {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'image/*';
+            input.onchange = (e) => {
+                const file = e.target.files[0];
+                if(file) {
+                    const reader = new FileReader();
+                    reader.onload = (ev) => {
+                        photoElement.src = ev.target.result;
+                        // store in localStorage to keep picture after refresh
+                        localStorage.setItem('userPortrait', ev.target.result);
+                    };
+                    reader.readAsDataURL(file);
+                }
+            };
+            input.click();
+        });
+        
+        // load saved picture if exists
+        const savedPortrait = localStorage.getItem('userPortrait');
+        if(savedPortrait) {
+            photoElement.src = savedPortrait;
+        }
+    }
+    
+    // contact chips placeholder alert
+    const contactChips = document.querySelectorAll('.contact-chip');
+    contactChips.forEach(chip => {
+        chip.addEventListener('click', (e) => {
+            if(chip.getAttribute('href') === '#' || chip.innerText.includes('NOT KNOWN')) {
+                e.preventDefault();
+                alert('✨ You can edit this contact later! Replace "NOT KNOWN" with your real profile/email.');
+            }
+        });
+    });
+    
+    // smooth scroll for navigation
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', function(e) {
+            const hash = this.getAttribute('href');
+            if(hash && hash !== '#') {
+                const target = document.querySelector(hash);
+                if(target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }
+        });
+    });
+    
+    // smooth scroll for hero buttons
+    const btns = document.querySelectorAll('.btn, .btn-outline');
+    btns.forEach(btn => {
+        if(btn.getAttribute('href') && btn.getAttribute('href').startsWith('#')) {
+            btn.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                const targetEl = document.querySelector(targetId);
+                if(targetEl && targetId !== '#') {
+                    e.preventDefault();
+                    targetEl.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        }
+    });
+    
+    console.log('🎨 Dark portfolio — profile picture above name + click to upload your own image');
+</script>
+
+<!-- 
+    ===============================================
+    ✨ UPDATED: profile picture positioned ABOVE name (centered vertical hero)
+    - dark theme remains
+    - click on profile image to upload your own photo (saved in browser)
+    - NOT KNOWN placeholders for easy future edits
+    ===============================================
+-->
+</body>
+</html>
